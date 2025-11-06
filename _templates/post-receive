@@ -1,0 +1,13 @@
+#!/bin/sh
+name=""
+
+while read oldrev newrev ref
+do
+	cd /var/www/git/$name
+	stagit /var/git/$name/
+
+	cd /var/git/$name/
+	git update-server-info
+
+	/var/git/update-index.sh
+done
